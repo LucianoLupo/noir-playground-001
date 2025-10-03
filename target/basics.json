@@ -1,0 +1,38 @@
+{
+    "noir_version": "1.0.0-beta.13+6e469c3004209a8b107e7707306e25c80a110fd6",
+    "hash": "3604266180740186018",
+    "abi": {
+        "parameters": [
+            {
+                "name": "x",
+                "type": {
+                    "kind": "field"
+                },
+                "visibility": "private"
+            },
+            {
+                "name": "y",
+                "type": {
+                    "kind": "field"
+                },
+                "visibility": "public"
+            }
+        ],
+        "return_type": null,
+        "error_types": {}
+    },
+    "bytecode": "H4sIAAAAAAAA/7VSWw4CIQzkoVG/Ze/R8ljKn1eRyN7/CMYICWH7t+wkZAhthpmCFH+oun64VJZij9bzqgzHgL2Wg9X7Em1Bh2+wKVMAH/JKSBgofCw5V8hTTDlFSOhdwS0kt1UxOc8XSCbzKeHV5AGozvhMXe5TSOZsrD0GXrq6njjLpm/O0Ycbk3Hp9mbIyb0DHETT05WvYg811FrvffAn5/vD0Ytm7mp4VjbdWZvnF3hgTpCVBAAA",
+    "debug_symbols": "dY/RCoMwDEX/Jc990MFg+itjSK1RCiEtsR0M8d8XxW7uYS9Nk9tzm7vAgH2eOs9jmKG9L9CLJ/JTR8HZ5APrdFkNlLZLgqgjOOlKRSvICVrORAaelvL+aI6W95qsqFoZQB60quHoCbfbar509R9tLgfb3D7wVemHdtZ5+dkXKmhrA7We62Yp3vaER5IxszsFS69YlBI9SnA4ZMHNdNf0mzc=",
+    "file_map": {
+        "50": {
+            "source": "// Example 1: Basic arithmetic and comparisons\nfn main(x: Field, y: pub Field) {\n    assert(x != y);\n}\n\n// Example 2: Simple addition circuit\nfn add_circuit(a: Field, b: Field, sum: Field) {\n    assert(a + b == sum);\n}\n\n// Example 3: Range check (proving a number is within bounds)\n// Note: Field elements can't be compared directly, so we use u32\nfn range_check(secret: u32, max: u32) {\n    assert(secret < max);\n}\n\n// Example 4: Conditionals\nfn conditional_circuit(flag: bool, x: Field, result: Field) {\n    if flag {\n        assert(result == x * 2);\n    } else {\n        assert(result == x + 10);\n    }\n}\n\n// Example 5: Working with arrays\nfn array_sum(arr: [Field; 3], sum: Field) {\n    let mut total = 0;\n    for i in 0..3 {\n        total += arr[i];\n    }\n    assert(total == sum);\n}\n\n// Example 6: Simple hash (Pedersen hash)\nuse std::hash::pedersen_hash;\nfn hash_preimage(preimage: Field, hash: Field) {\n    let computed_hash = pedersen_hash([preimage]);\n    assert(computed_hash == hash);\n}\n\n#[test]\nfn test_main() {\n    main(1, 2);\n}\n\n#[test]\nfn test_add() {\n    add_circuit(5, 7, 12);\n}\n\n#[test]\nfn test_range() {\n    range_check(42, 100);\n}\n\n#[test]\nfn test_conditional() {\n    conditional_circuit(true, 5, 10);  // 5 * 2 = 10\n    conditional_circuit(false, 5, 15); // 5 + 10 = 15\n}\n\n#[test]\nfn test_array() {\n    array_sum([1, 2, 3], 6);\n}\n\n#[test]\nfn test_hash() {\n    let preimage = 123;\n    let hash = pedersen_hash([preimage]);\n    hash_preimage(preimage, hash);\n}\n",
+            "path": "/Users/lucianolupo/projects/noir-learing/basics/src/main.nr"
+        }
+    },
+    "names": [
+        "main"
+    ],
+    "brillig_names": [
+        "directive_invert"
+    ]
+}
